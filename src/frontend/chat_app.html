@@ -1,0 +1,51 @@
+    <!DOCTYPE html>
+    
+    <html>
+        <body>
+            <h1>Real-time Chat Room </h1>
+            <div id="container" style="height: 300px; overflow-y: auto; border: 1px solid gray;">
+            </div>
+
+            <input type="text" id="msgInput" placeholder="Type your message here..." />
+            <button id="sendBtn">Send</button>
+        
+            <script>
+                const user = __USER__;
+
+                sessionStorage.setItem("user", user);
+
+                const ws = new WebSocket("ws://127.0.0.1:8000/ws");
+
+                const button = document.getElementById("sendBtn");
+                const msgInput = document.getElementById("msgInput");
+
+                function sendMessage() {
+                    ws.send(JSON.stringify({ user: user, message: msgInput.value }));
+                    msgInput.value = "";
+                    }
+
+                function updateDivMSg(message){
+
+                    const messagesDiv = document.getElementById("container");
+
+                    const newDiv = document.createElement("div");
+                    const user = ""
+                    newDiv.textContent = user+ message;
+                    messagesDiv.appendChild(newDiv);
+                }
+                button.addEventListener("click", sendMessage);
+
+                msgInput.addEventListener("keydown", function (event) {
+                if (event.key === "Enter") {
+                    sendMessage();
+                }
+                });
+
+                
+                ws.onmessage = function(event){
+                      updateDivMSg(event.data);
+                };
+
+            </script>
+        </body>
+    </html>
