@@ -10,9 +10,9 @@
             <button id="sendBtn">Send</button>
         
             <script>
-                const user = __USER__;
+                const username = __USER__;
 
-                sessionStorage.setItem("user", user);
+                sessionStorage.setItem("username", username);
 
                 const ws = new WebSocket("ws://127.0.0.1:8000/ws");
 
@@ -20,7 +20,7 @@
                 const msgInput = document.getElementById("msgInput");
 
                 function sendMessage() {
-                    ws.send(JSON.stringify({ user: user, message: msgInput.value }));
+                    ws.send(JSON.stringify({ username: username, message: msgInput.value }));
                     msgInput.value = "";
                     }
 
